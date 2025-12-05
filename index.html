@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Chrono Survivor</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Главное меню -->
+    <div id="main-menu" class="screen active">
+        <div class="menu-container">
+            <h1 class="game-title">⏳ CHRONO SURVIVOR ⏳</h1>
+            <div class="menu-buttons">
+                <button id="btn-play" class="menu-btn">▶️ ИГРАТЬ</button>
+                <button id="btn-characters" class="menu-btn" disabled>👤 ПЕРСОНАЖИ</button>
+                <button id="btn-upgrades" class="menu-btn" disabled>⬆️ АПГРЕЙДЫ</button>
+                <button id="btn-settings" class="menu-btn" disabled>⚙️ НАСТРОЙКИ</button>
+            </div>
+            <div class="gold-display">💰 <span id="total-gold">0</span></div>
+        </div>
+    </div>
+
+    <!-- Игровой экран -->
+    <div id="game-screen" class="screen">
+        <canvas id="game-canvas"></canvas>
+        
+        <!-- HUD -->
+        <div id="hud">
+            <div id="hud-top">
+                <div id="hp-container">
+                    <div id="hp-bar">
+                        <div id="hp-fill"></div>
+                    </div>
+                    <span id="hp-text">100/100</span>
+                </div>
+                <div id="timer">⏱️ 00:00</div>
+                <div id="gold">💰 0</div>
+            </div>
+            
+            <div id="hud-bottom">
+                <div id="xp-container">
+                    <div id="xp-bar">
+                        <div id="xp-fill"></div>
+                    </div>
+                    <span id="level-text">Lvl 1</span>
+                </div>
+                <div id="kill-count">💀 0</div>
+            </div>
+        </div>
+
+        <!-- Виртуальный джойстик для мобильных -->
+        <div id="joystick-zone">
+            <div id="joystick-base">
+                <div id="joystick-stick"></div>
+            </div>
+        </div>
+
+        <!-- Кнопка паузы -->
+        <button id="btn-pause">⏸️</button>
+    </div>
+
+    <!-- Экран паузы -->
+    <div id="pause-screen" class="screen overlay">
+        <div class="popup">
+            <h2>ПАУЗА</h2>
+            <button id="btn-resume" class="menu-btn">▶️ ПРОДОЛЖИТЬ</button>
+            <button id="btn-quit" class="menu-btn">🚪 ВЫЙТИ</button>
+        </div>
+    </div>
+
+    <!-- Экран смерти -->
+    <div id="death-screen" class="screen overlay">
+        <div class="popup">
+            <h2>💀 ПОРАЖЕНИЕ</h2>
+            <div id="death-stats">
+                <p>⏱️ Время: <span id="final-time">00:00</span></p>
+                <p>💀 Убито: <span id="final-kills">0</span></p>
+                <p>💰 Золото: <span id="final-gold">0</span></p>
+            </div>
+            <button id="btn-restart" class="menu-btn">🔄 ЗАНОВО</button>
+            <button id="btn-menu" class="menu-btn">🏠 МЕНЮ</button>
+        </div>
+    </div>
+
+    <!-- Скрипты -->
+    <script src="js/utils.js"></script>
+    <script src="js/assets.js"></script>
+    <script src="js/animation.js"></script>
+    <script src="js/input.js"></script>
+    <script src="js/player.js"></script>
+    <script src="js/enemy.js"></script>
+    <script src="js/projectile.js"></script>
+    <script src="js/weapon.js"></script>
+    <script src="js/experience.js"></script>
+    <script src="js/levelup.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/game.js"></script>
+</body>
+</html>
